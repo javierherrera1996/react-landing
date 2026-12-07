@@ -2,8 +2,8 @@ import React from 'react';
 import Layout from '../components/Layout';
 import dynamic from 'next/dynamic';
 import { recommendations } from '../data/data';
-import { useTranslations, useLocale } from 'next-intl';
-import { GetStaticPropsContext } from 'next';
+import { useLocale } from 'next-intl';
+import { getLocaleStaticProps } from '../utils/i18nStatic';
 import { getHomePageSchema } from '../utils/structuredData';
 import { PAGE_META } from '../utils/seoConstants';
 
@@ -503,7 +503,6 @@ const useCasesData: UseCasesData = {
 const CALENDLY_URL = "https://calendly.com/andreshebe96"; // Cambia por tu enlace real
 
 const HomePage: React.FC = () => {
-  const t = useTranslations('Index');
   const locale = useLocale();
 
   const resume = locale === 'es' ? resumeData : resumeDataEn;
@@ -549,7 +548,7 @@ const HomePage: React.FC = () => {
       <ContactSection 
         title={locale === 'es' ? 'Contacto' : 'Contact'}
         subtitle={locale === 'es' ? '¿Interesado en colaborar? Estoy disponible para proyectos de consultoría en IA, desarrollo de agentes inteligentes y análisis de datos avanzados.' : 'Interested in collaborating? I am available for consulting projects in AI, intelligent agent development, and advanced data analysis.'}
-        email="andeshebe96@gmail.com"
+        email="andreshebe96@gmail.com"
         socialLinks={[
           {
             platform: "GitHub",
@@ -570,10 +569,4 @@ const HomePage: React.FC = () => {
 
 export default HomePage;
 
-export async function getStaticProps({locale}: GetStaticPropsContext) {
-  return {
-    props: {
-      messages: (await import(`../../public/locales/${locale}/common.json`)).default
-    }
-  };
-}
+export const getStaticProps = getLocaleStaticProps('es');

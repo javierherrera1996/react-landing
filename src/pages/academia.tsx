@@ -3,9 +3,8 @@ import Layout from '../components/Layout';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
-import { GetStaticPropsContext } from 'next';
+import { getLocaleStaticProps } from '../utils/i18nStatic';
 import dynamic from 'next/dynamic';
-import Breadcrumbs from '../components/Breadcrumbs';
 import HeroSection from '../components/HeroSection';
 
 // Importación dinámica de componentes
@@ -162,7 +161,7 @@ const AcademiaPage: React.FC = () => {
                 Si eres estudiante y necesitas orientación adicional o tienes preguntas sobre el material del curso, no dudes en contactarme.
               </p>
               <motion.a 
-                href="mailto:andeshebe96@gmail.com"
+                href="mailto:andreshebe96@gmail.com"
                 className="inline-block bg-gradient-to-r from-primary to-accent text-white-safe px-8 py-4 rounded-md font-medium hover:from-accent hover:to-primary transition shadow-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -180,10 +179,4 @@ const AcademiaPage: React.FC = () => {
 
 export default AcademiaPage;
 
-export async function getStaticProps({locale}: GetStaticPropsContext) {
-  return {
-    props: {
-      messages: (await import(`../../public/locales/${locale}/common.json`)).default
-    }
-  };
-} 
+export const getStaticProps = getLocaleStaticProps('es');

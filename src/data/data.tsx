@@ -188,8 +188,8 @@ export const contact: ContactSection = {
   items: [
     {
       type: ContactType.Email,
-      text: 'andeshebe96@gmail.com',
-      href: 'mailto:andeshebe96@gmail.com',
+      text: 'andreshebe96@gmail.com',
+      href: 'mailto:andreshebe96@gmail.com',
     },
     {
       type: ContactType.Location,

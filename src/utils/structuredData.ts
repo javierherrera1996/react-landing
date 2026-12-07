@@ -12,8 +12,8 @@ export const getPersonSchema = () => {
     "name": "Javier Herrera",
     "jobTitle": "AI Engineer & LangChain Specialist",
     "description": "Experto en desarrollo de agentes de IA, implementación de LangChain, LangGraph y soluciones de Machine Learning para sectores financieros y de salud.",
-    "url": "https://javierherreraai.com",
-    "image": "https://javierherreraai.com/images/perfil.jpeg",
+    "url": "https://www.javierherreraai.com",
+    "image": "https://www.javierherreraai.com/images/perfil.jpeg",
     "sameAs": [
       "https://www.linkedin.com/in/javierherrera/",
       "https://github.com/javierherrera" // Update with actual GitHub URL
@@ -42,7 +42,7 @@ export const getWebsiteSchema = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Javier Herrera | AI Engineer & LangChain Specialist",
-    "url": "https://javierherreraai.com",
+    "url": "https://www.javierherreraai.com",
     "description": "Experto en desarrollo de agentes de IA, implementación de LangChain, LangGraph y soluciones de Machine Learning para sectores financieros y de salud.",
     "inLanguage": ["es", "en"]
   });

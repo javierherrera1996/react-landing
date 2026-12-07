@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>https://javierherreraai.com</loc><lastmod>2025-05-20T17:06:33.379Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.javierherreraai.com/</loc><lastmod>2026-12-06T02:02:25.779Z</lastmod><changefreq>daily</changefreq><priority>1</priority></url>
+<url><loc>https://www.javierherreraai.com/academia/</loc><lastmod>2026-12-06T02:02:25.780Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.javierherreraai.com/ai-engineering-services/</loc><lastmod>2026-12-06T02:02:25.780Z</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://www.javierherreraai.com/en/</loc><lastmod>2026-12-06T02:02:25.780Z</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+<url><loc>https://www.javierherreraai.com/en/academia/</loc><lastmod>2026-12-06T02:02:25.780Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+<url><loc>https://www.javierherreraai.com/en/ai-engineering-services/</loc><lastmod>2026-12-06T02:02:25.780Z</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

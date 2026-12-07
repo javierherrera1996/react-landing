@@ -95,12 +95,11 @@ const Breadcrumbs: React.FC<BreadcrumbsProps> = ({
 const generateBreadcrumbsFromPath = (path: string): BreadcrumbItem[] => {
   // Siempre incluir la página de inicio
   const breadcrumbs: BreadcrumbItem[] = [
-    { label: 'Inicio', path: '/' }
+    { label: 'Inicio', path: '/', isCurrentPage: path === '/' }
   ];
   
   // Si estamos en la página de inicio, no agregar más elementos
   if (path === '/') {
-    breadcrumbs[0].isCurrentPage = true;
     return breadcrumbs;
   }
   
@@ -109,8 +108,7 @@ const generateBreadcrumbsFromPath = (path: string): BreadcrumbItem[] => {
   
   // Construir las rutas y etiquetas para cada segmento
   let currentPath = '';
-  for (let i = 0; i < segments.length; i++) {
-    const segment = segments[i];
+  segments.forEach((segment, i) => {
     currentPath += `/${segment}`;
     
     // Convertir el segmento a un formato más legible
@@ -123,7 +121,7 @@ const generateBreadcrumbsFromPath = (path: string): BreadcrumbItem[] => {
       path: currentPath,
       isCurrentPage: i === segments.length - 1
     });
-  }
+  });
   
   return breadcrumbs;
 };

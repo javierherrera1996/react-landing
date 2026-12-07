@@ -26,7 +26,9 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
   swcMinify: true,
-  trailingSlash: false,
+  // true: cada página sale como carpeta/index.html (en/index.html, academia/index.html).
+  // Con false, en.html y la carpeta en/ chocan en GitHub Pages.
+  trailingSlash: true,
   images: {
     remotePatterns: [
       {
@@ -45,11 +47,9 @@ const nextConfig = {
   }
 };
 
+// Sitio estático para GitHub Pages. El i18n de Next.js no funciona con
+// `output: 'export'`: el inglés vive en src/pages/en (ver src/utils/i18nStatic.ts).
 module.exports = {
   ...nextConfig,
-  i18n: {
-    locales: ['es', 'en'],
-    defaultLocale: 'es',
-    localeDetection: true
-  }
+  output: 'export',
 };

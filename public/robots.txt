@@ -1,23 +1,22 @@
-# Configuración global para todos los robots
+# *
 User-agent: *
 Allow: /
 
-# Bloquear páginas de error y rutas específicas
+# *
 User-agent: *
 Disallow: /404
 Disallow: /500
-Disallow: /api/
-Disallow: /_next/static/
 
-# Bloquear bots específicos que pueden sobrecargar el servidor
+# AhrefsBot
 User-agent: AhrefsBot
 Crawl-delay: 10
 
+# SemrushBot
 User-agent: SemrushBot
 Crawl-delay: 10
 
 # Host
-Host: https://javierherreraai.com
+Host: https://www.javierherreraai.com
 
 # Sitemaps
-Sitemap: https://javierherreraai.com/sitemap.xml
+Sitemap: https://www.javierherreraai.com/sitemap.xml
