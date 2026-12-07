@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: 'https://www.javierherreraai.com',
+  siteUrl: 'https://javierherreraai.com',
   generateRobotsTxt: true,
   exclude: ['/404*', '/500*', '/api/*', '/_next/*', '/test'],
   robotsTxtOptions: {

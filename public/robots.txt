@@ -16,7 +16,7 @@ User-agent: SemrushBot
 Crawl-delay: 10
 
 # Host
-Host: https://www.javierherreraai.com
+Host: https://javierherreraai.com
 
 # Sitemaps
-Sitemap: https://www.javierherreraai.com/sitemap.xml
+Sitemap: https://javierherreraai.com/sitemap.xml
