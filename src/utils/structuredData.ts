@@ -12,8 +12,8 @@ export const getPersonSchema = () => {
     "name": "Javier Herrera",
     "jobTitle": "AI Solutions Architect & AI Engineer",
     "description": "Arquitecto de soluciones de IA, ingeniero de IA y profesor universitario. IA generativa, arquitecturas RAG y sistemas de agentes con LangChain y LangGraph.",
-    "url": "https://www.javierherreraai.com",
-    "image": "https://www.javierherreraai.com/images/perfil.jpeg",
+    "url": "https://javierherreraai.com",
+    "image": "https://javierherreraai.com/images/perfil.jpeg",
     "sameAs": [
       "https://www.linkedin.com/in/javierherrerab",
       "https://github.com/javierherrera1996"
@@ -48,7 +48,7 @@ export const getWebsiteSchema = () => {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Javier Herrera | AI Engineer & LangChain Specialist",
-    "url": "https://www.javierherreraai.com",
+    "url": "https://javierherreraai.com",
     "description": "Experto en desarrollo de agentes de IA, implementación de LangChain, LangGraph y soluciones de Machine Learning para sectores financieros y de salud.",
     "inLanguage": ["es", "en"]
   });

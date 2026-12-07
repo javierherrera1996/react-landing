@@ -5,7 +5,7 @@
 
 // Información del sitio
 export const SITE_NAME = 'Javier Herrera | AI Engineer & LangChain Specialist';
-export const SITE_URL = 'https://www.javierherreraai.com';
+export const SITE_URL = 'https://javierherreraai.com';
 export const SITE_DESCRIPTION = 'Experto en desarrollo de agentes de IA, implementación de LangChain, LangGraph y soluciones de Machine Learning para sectores financieros y de salud.';
 export const SITE_LOCALE_DEFAULT = 'es';
 export const SITE_LOCALES = ['es', 'en'];
