@@ -237,6 +237,15 @@ label {
   color: #F5F5F7;
 }
 
+/* Quita la sangría que la regla global de listas pone en el inicio.
+   :where() deja la especificidad igual a la regla global, así las clases de Tailwind (p-6, mt-auto) siguen ganando. */
+:where(.l-page) ul,
+:where(.l-page) ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
 .l-eyebrow {
   margin: 0;
   font-family: 'JetBrains Mono', monospace;

@@ -8,12 +8,20 @@ export const CALENDLY_URL = 'https://calendly.com/andreshebe96';
 export const CONTACT_EMAIL = 'andreshebe96@gmail.com';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/javierherrerab';
 export const GITHUB_URL = 'https://github.com/javierherrera1996';
-export const CV_URL = '/CV_JavierHerrera.pdf';
+export const CV_URL = { es: '/CV_JavierHerrera.pdf', en: '/CV_JavierHerrera_EN.pdf' } as const;
 
 type AgentNode = { id: string; label: string; hint: string };
 type Highlight = { value: string; text: string; accent?: boolean };
 type Service = { tag: string; title: string; text: string; tone: 'cyan' | 'violet' };
 type Role = { org: string; period: string; role: string; text: string };
+type Project = {
+  context: string;
+  title: string;
+  text: string;
+  results?: string[];
+  stack: string[];
+  link?: { href: string; label: string };
+};
 
 export interface HomeContent {
   hero: {
@@ -31,6 +39,7 @@ export interface HomeContent {
   agent: { eyebrow: string; title: string; lead: string; nodes: AgentNode[] };
   highlights: { title: string; items: Highlight[] };
   services: { title: string; items: Service[]; more: string };
+  projects: { title: string; lead: string; items: Project[] };
   journey: { title: string; lead: string; roles: Role[]; studiesTitle: string; studies: string[] };
   contact: { title: string; lead: string; cta: string };
   footer: { tagline: string };
@@ -46,8 +55,8 @@ const es: HomeContent = {
     secondaryCta: 'Ver cómo funciona',
     hint: 'Mueve el cursor sobre la red',
     photoAlt: 'Retrato de Javier Herrera',
-    badgeTitle: 'AI Engineer & Data Scientist',
-    badgeSub: 'Docente · Universidad Sergio Arboleda',
+    badgeTitle: 'Arquitecto de soluciones de IA',
+    badgeSub: 'AI Engineer · Profesor universitario',
   },
   agent: {
     eyebrow: 'Cómo funciona',
@@ -65,9 +74,10 @@ const es: HomeContent = {
   highlights: {
     title: 'Lo más destacado.',
     items: [
-      { value: '−30%', text: 'de revisión manual con agentes RAG en Banco Davivienda', accent: true },
-      { value: '+5', text: 'años construyendo IA y analítica de datos' },
-      { value: '4', text: 'cursos de pregrado y posgrado en ML, analítica y big data' },
+      { value: '−30%', text: 'de revisión manual con soluciones RAG en Banco Davivienda', accent: true },
+      { value: '+20%', text: 'de resolución en el primer contacto en atención al cliente' },
+      { value: '+5', text: 'años diseñando arquitecturas de IA y analítica de datos' },
+      { value: '2', text: 'universidades donde enseño IA, machine learning e IA aplicada al Derecho' },
     ],
   },
   services: {
@@ -80,36 +90,94 @@ const es: HomeContent = {
     ],
     more: 'Ver servicios y metodología',
   },
+  projects: {
+    title: 'Proyectos.',
+    lead: 'Algunos de los sistemas que he diseñado y construido, de la banca a productos propios.',
+    items: [
+      {
+        context: 'Banca · 2021 – 2025',
+        title: 'IA conversacional y análisis de llamadas',
+        text: 'Arquitecturas de IA para sistemas conversacionales y análisis automatizado de llamadas en Banco Davivienda, en un entorno financiero regulado, con soluciones RAG sobre LangChain.',
+        results: ['−30% revisión manual', '+20% resolución en primer contacto'],
+        stack: ['LangChain', 'RAG', 'NLP', 'Python'],
+      },
+      {
+        context: 'Producto propio · código abierto',
+        title: 'CHARLIE · Chatea con tu plata',
+        text: 'Agente de finanzas personales para Colombia: lee las alertas de tus bancos en Gmail, organiza cada movimiento en Google Sheets y responde con tus números reales. Se instala como plugin de Claude.',
+        stack: ['Claude', 'Agentes', 'Gmail API', 'Google Sheets', 'Python'],
+        link: { href: 'https://github.com/javierherrera1996/mis-finanzas-personales-tracker', label: 'Ver en GitHub' },
+      },
+      {
+        context: 'Factored AI & Data Hackathon 2026',
+        title: 'LukAI · Atención bancaria AI-first',
+        text: 'Sistema de atención al cliente para consultas de cuenta y pagos, que pasa a un humano con el caso estructurado cuando hay cargos no reconocidos.',
+        stack: ['Python', 'Agentes', 'Machine learning'],
+      },
+      {
+        context: 'Orquestación empresarial',
+        title: 'Agentes que conectan Salesforce y SAP',
+        text: 'Califica y enruta leads, clasifica tickets de soporte y actúa en Salesforce con el contexto de clientes y pedidos de SAP. Enrutamiento determinista y trazable de punta a punta.',
+        stack: ['LangGraph', 'FastAPI', 'LangSmith'],
+        link: { href: 'https://github.com/javierherrera1996/langgraph-salesforce-sap-demo', label: 'Ver en GitHub' },
+      },
+      {
+        context: 'Legal tech · SaaS',
+        title: 'dottz · Gestión legal con IA',
+        text: 'Plataforma para abogados colombianos donde la IA es parte de cada módulo. Backend API-first y orientado a datos, con seguridad como prioridad para información legal sensible.',
+        stack: ['FastAPI', 'LLMs', 'Supabase', 'TypeScript'],
+      },
+      {
+        context: 'Optimización · restaurante en Bogotá',
+        title: 'Horarios de turnos optimizados',
+        text: 'Genera el horario semanal del equipo con optimización entera, respeta las reglas de descanso y cobertura y explica cuando una semana no se puede programar. Un asistente con Claude traduce pedidos en lenguaje natural.',
+        stack: ['OR-Tools CP-SAT', 'Apps Script', 'Google Sheets', 'Claude'],
+      },
+    ],
+  },
   journey: {
     title: 'Trayectoria.',
-    lead: 'Del análisis de datos a agentes de IA en producción, y en el aula enseñando lo que construyo.',
+    lead: 'Del análisis de datos a arquitecturas de agentes de IA, y en el aula enseñando lo que construyo.',
     roles: [
       {
+        org: 'Globant',
+        period: '2025 – hoy',
+        role: 'Ingeniero de IA y líder técnico',
+        text: 'Diseño de arquitecturas de agentes de IA empresariales con LangChain, evaluando patrones con LangGraph y Google ADK. Pruebas de concepto con prácticas de calidad, monitoreo y gobernanza.',
+      },
+      {
         org: 'Banco Davivienda',
-        period: 'Ago 2021 – hoy',
-        role: 'Senior Data Scientist · Desarrollador de agentes de IA',
-        text: 'Análisis de llamadas con IA y agentes conversacionales con LangChain (RAG) y LangGraph. Redujeron 30% el tiempo de revisión manual.',
+        period: '2021 – 2025',
+        role: 'Científico de datos sénior',
+        text: 'Arquitecturas de IA para sistemas conversacionales y análisis automatizado de llamadas. Soluciones RAG con LangChain: −30% en revisión manual y +20% en resolución en el primer contacto.',
+      },
+      {
+        org: 'Universidad Católica de Colombia',
+        period: '2026',
+        role: 'Profesor de posgrado',
+        text: 'Deep Learning e IA aplicada al Derecho para estudiantes de especialización, con principios de uso responsable de la IA.',
       },
       {
         org: 'Universidad Sergio Arboleda',
-        period: 'Abr 2024 – hoy',
-        role: 'Profesor de cátedra',
-        text: 'Métodos predictivos, marketing analytics, data analytics y big data, en pregrado y posgrado.',
+        period: '2024 – 2025',
+        role: 'Profesor universitario',
+        text: 'Cursos de IA, machine learning, métodos predictivos y analítica, con acompañamiento de proyectos de investigación aplicada.',
       },
       {
-        org: 'iData · UC Berkeley · Cáritas · U. Javeriana',
+        org: 'iData · UC Berkeley · U. Javeriana',
         period: '2019 – 2021',
-        role: 'Data Scientist e investigador',
-        text: 'Pronóstico de demanda para retail y salud (+15% de precisión) e investigación en text mining y NLP (+40% en clasificación).',
+        role: 'Científico de datos e investigador',
+        text: 'Proyectos de analítica aplicada y procesamiento de lenguaje natural.',
       },
     ],
     studiesTitle: 'Formación',
     studies: [
-      'Maestría en Economía · Universidad de los Andes',
+      'Maestría en Economía (en curso) · Universidad de los Andes',
       'Economía · Pontificia Universidad Javeriana',
-      'IBM AI Engineering · IBM Data Science',
+      'IBM Data Science · IBM AI Engineering',
       'DS4A · Correlation One',
-      'MBA Fundamentals · LSE',
+      'MBA Fundamentals · London School of Economics',
+      'Inglés C1 · EF Manchester',
     ],
   },
   contact: {
@@ -130,8 +198,8 @@ const en: HomeContent = {
     secondaryCta: 'See how it works',
     hint: 'Move your cursor over the network',
     photoAlt: 'Portrait of Javier Herrera',
-    badgeTitle: 'AI Engineer & Data Scientist',
-    badgeSub: 'Lecturer · Universidad Sergio Arboleda',
+    badgeTitle: 'AI Solutions Architect',
+    badgeSub: 'AI Engineer · University Lecturer',
   },
   agent: {
     eyebrow: 'How it works',
@@ -149,9 +217,10 @@ const en: HomeContent = {
   highlights: {
     title: 'Highlights.',
     items: [
-      { value: '−30%', text: 'manual review time with RAG agents at Banco Davivienda', accent: true },
-      { value: '+5', text: 'years building AI and data analytics' },
-      { value: '4', text: 'undergraduate and graduate courses in ML, analytics and big data' },
+      { value: '−30%', text: 'manual review time with RAG solutions at Banco Davivienda', accent: true },
+      { value: '+20%', text: 'first-contact resolution in customer service' },
+      { value: '+5', text: 'years designing AI architectures and data analytics' },
+      { value: '2', text: 'universities where I teach AI, machine learning and AI applied to Law' },
     ],
   },
   services: {
@@ -164,36 +233,94 @@ const en: HomeContent = {
     ],
     more: 'See services and methodology',
   },
+  projects: {
+    title: 'Projects.',
+    lead: "Some of the systems I've designed and built, from banking to my own products.",
+    items: [
+      {
+        context: 'Banking · 2021 – 2025',
+        title: 'Conversational AI and call analysis',
+        text: 'AI architectures for conversational systems and automated call analysis at Banco Davivienda, in a regulated financial environment, with RAG solutions on LangChain.',
+        results: ['−30% manual review', '+20% first-contact resolution'],
+        stack: ['LangChain', 'RAG', 'NLP', 'Python'],
+      },
+      {
+        context: 'Own product · open source',
+        title: 'CHARLIE · Chat with your money',
+        text: 'A personal finance agent for Colombia: it reads your bank alerts in Gmail, organizes every transaction in Google Sheets and answers with your real numbers. Installs as a Claude plugin.',
+        stack: ['Claude', 'Agents', 'Gmail API', 'Google Sheets', 'Python'],
+        link: { href: 'https://github.com/javierherrera1996/mis-finanzas-personales-tracker', label: 'View on GitHub' },
+      },
+      {
+        context: 'Factored AI & Data Hackathon 2026',
+        title: 'LukAI · AI-first banking support',
+        text: 'A customer service system for account and payment questions that hands off to a human with a structured case when there are unrecognized charges.',
+        stack: ['Python', 'Agents', 'Machine learning'],
+      },
+      {
+        context: 'Enterprise orchestration',
+        title: 'Agents connecting Salesforce and SAP',
+        text: 'Qualifies and routes leads, triages support tickets and acts in Salesforce with customer and order context from SAP. Deterministic routing, traceable end to end.',
+        stack: ['LangGraph', 'FastAPI', 'LangSmith'],
+        link: { href: 'https://github.com/javierherrera1996/langgraph-salesforce-sap-demo', label: 'View on GitHub' },
+      },
+      {
+        context: 'Legal tech · SaaS',
+        title: 'dottz · AI legal management',
+        text: 'A platform for Colombian lawyers where AI is part of every module. API-first, data-driven backend with security as the top priority for sensitive legal information.',
+        stack: ['FastAPI', 'LLMs', 'Supabase', 'TypeScript'],
+      },
+      {
+        context: 'Optimization · restaurant in Bogotá',
+        title: 'Optimized shift schedules',
+        text: "Builds the team's weekly schedule with integer optimization, respects rest and coverage rules and explains when a week can't be scheduled. A Claude assistant turns plain-language requests into changes.",
+        stack: ['OR-Tools CP-SAT', 'Apps Script', 'Google Sheets', 'Claude'],
+      },
+    ],
+  },
   journey: {
     title: 'Experience.',
-    lead: 'From data analysis to AI agents in production, and in the classroom teaching what I build.',
+    lead: 'From data analysis to AI agent architectures, and in the classroom teaching what I build.',
     roles: [
       {
+        org: 'Globant',
+        period: '2025 – present',
+        role: 'AI Engineer & Technical Lead',
+        text: 'Design of enterprise AI agent architectures with LangChain, evaluating patterns with LangGraph and Google ADK. Proofs of concept with quality, monitoring and governance practices.',
+      },
+      {
         org: 'Banco Davivienda',
-        period: 'Aug 2021 – present',
-        role: 'Senior Data Scientist · AI Agent Developer',
-        text: 'AI call analysis and conversational agents with LangChain (RAG) and LangGraph. They cut manual review time by 30%.',
+        period: '2021 – 2025',
+        role: 'Senior Data Scientist',
+        text: 'AI architectures for conversational systems and automated call analysis. RAG solutions with LangChain: −30% manual review time and +20% first-contact resolution.',
+      },
+      {
+        org: 'Universidad Católica de Colombia',
+        period: '2026',
+        role: 'Graduate Lecturer',
+        text: 'Deep Learning and AI applied to Law for graduate specialization students, with responsible AI principles.',
       },
       {
         org: 'Universidad Sergio Arboleda',
-        period: 'Apr 2024 – present',
-        role: 'Adjunct Professor',
-        text: 'Predictive methods, marketing analytics, data analytics and big data, for undergraduate and graduate students.',
+        period: '2024 – 2025',
+        role: 'University Lecturer',
+        text: 'Courses in AI, machine learning, predictive methods and analytics, mentoring applied research projects.',
       },
       {
-        org: 'iData · UC Berkeley · Cáritas · U. Javeriana',
+        org: 'iData · UC Berkeley · U. Javeriana',
         period: '2019 – 2021',
-        role: 'Data Scientist & Researcher',
-        text: 'Demand forecasting for retail and healthcare (+15% accuracy) and research in text mining and NLP (+40% in classification).',
+        role: 'Data Scientist & Research Assistant',
+        text: 'Applied analytics and natural language processing projects.',
       },
     ],
     studiesTitle: 'Education',
     studies: [
-      "Master's in Economics · Universidad de los Andes",
-      'Economics · Pontificia Universidad Javeriana',
-      'IBM AI Engineering · IBM Data Science',
+      "Master's in Economics (in progress) · Universidad de los Andes",
+      'B.A. in Economics · Pontificia Universidad Javeriana',
+      'IBM Data Science · IBM AI Engineering',
       'DS4A · Correlation One',
-      'MBA Fundamentals · LSE',
+      'MBA Fundamentals · London School of Economics',
+      'English C1 · EF Manchester',
     ],
   },
   contact: {

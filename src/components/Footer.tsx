@@ -17,7 +17,7 @@ const Footer: React.FC = () => {
         <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-[#C3C8D4] hover:text-white">
           GitHub
         </a>
-        <a href={CV_URL} target="_blank" rel="noopener noreferrer" className="text-[#C3C8D4] hover:text-white">
+        <a href={CV_URL[locale]} target="_blank" rel="noopener noreferrer" className="text-[#C3C8D4] hover:text-white">
           CV (PDF)
         </a>
       </div>

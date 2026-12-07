@@ -10,13 +10,13 @@ export const getPersonSchema = () => {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Javier Herrera",
-    "jobTitle": "AI Engineer & LangChain Specialist",
-    "description": "Experto en desarrollo de agentes de IA, implementación de LangChain, LangGraph y soluciones de Machine Learning para sectores financieros y de salud.",
+    "jobTitle": "AI Solutions Architect & AI Engineer",
+    "description": "Arquitecto de soluciones de IA, ingeniero de IA y profesor universitario. IA generativa, arquitecturas RAG y sistemas de agentes con LangChain y LangGraph.",
     "url": "https://www.javierherreraai.com",
     "image": "https://www.javierherreraai.com/images/perfil.jpeg",
     "sameAs": [
-      "https://www.linkedin.com/in/javierherrera/",
-      "https://github.com/javierherrera" // Update with actual GitHub URL
+      "https://www.linkedin.com/in/javierherrerab",
+      "https://github.com/javierherrera1996"
     ],
     "knowsAbout": [
       "Artificial Intelligence",
@@ -25,12 +25,18 @@ export const getPersonSchema = () => {
       "Machine Learning",
       "Natural Language Processing",
       "Data Science",
-      "Python Programming"
+      "Python Programming",
+      "Retrieval Augmented Generation",
+      "Google ADK"
     ],
     "worksFor": {
       "@type": "Organization",
-      "name": "Banco Davivienda"
-    }
+      "name": "Globant"
+    },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Pontificia Universidad Javeriana" },
+      { "@type": "CollegeOrUniversity", "name": "Universidad de los Andes" }
+    ]
   });
 };
 

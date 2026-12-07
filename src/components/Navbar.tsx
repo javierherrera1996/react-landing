@@ -7,8 +7,8 @@ import { localeFromPath, withLocale } from '../utils/i18nStatic';
 
 const LABELS = {
   es: {
-    how: 'Cómo funciona',
     services: 'Servicios',
+    projects: 'Proyectos',
     journey: 'Trayectoria',
     academy: 'Academia',
     book: 'Reservar sesión',
@@ -18,8 +18,8 @@ const LABELS = {
     lang: 'Read in English',
   },
   en: {
-    how: 'How it works',
     services: 'Services',
+    projects: 'Projects',
     journey: 'Experience',
     academy: 'Academy',
     book: 'Book a session',
@@ -52,8 +52,8 @@ const Navbar: React.FC = () => {
   }, [router.events]);
 
   const links = [
-    { label: t.how, href: withLocale('/#agente', locale) },
     { label: t.services, href: withLocale('/#servicios', locale) },
+    { label: t.projects, href: withLocale('/#proyectos', locale) },
     { label: t.journey, href: withLocale('/#trayectoria', locale) },
     { label: t.academy, href: withLocale('/academia', locale) },
   ];

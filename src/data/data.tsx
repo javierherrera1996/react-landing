@@ -204,7 +204,7 @@ export const contact: ContactSection = {
     {
       type: ContactType.LinkedIn,
       text: 'javierherrera',
-      href: 'https://www.linkedin.com/in/javierherrera',
+      href: 'https://www.linkedin.com/in/javierherrerab',
     },
     {
       type: ContactType.Twitter,
@@ -223,7 +223,7 @@ export const socialLinks: Social[] = [
   {
     label: 'LinkedIn',
     Icon: LinkedInIcon,
-    href: 'https://www.linkedin.com/in/javierherrera',
+    href: 'https://www.linkedin.com/in/javierherrerab',
   },
   {
     label: 'Instagram',

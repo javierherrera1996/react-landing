@@ -3,7 +3,7 @@ import { useLocale } from 'next-intl';
 import Layout from '../components/Layout';
 import HomeHero from '../components/home/HomeHero';
 import AgentFlow from '../components/home/AgentFlow';
-import { ContactCta, Highlights, Journey, Services } from '../components/home/HomeSections';
+import { ContactCta, Highlights, Journey, Projects, Services } from '../components/home/HomeSections';
 import { homeContent } from '../data/home';
 import { getLocaleStaticProps, withLocale, type SiteLocale } from '../utils/i18nStatic';
 import { getHomePageSchema } from '../utils/structuredData';
@@ -28,6 +28,7 @@ const HomePage: React.FC = () => {
         <AgentFlow content={content.agent} />
         <Highlights content={content.highlights} />
         <Services content={content.services} servicesHref={withLocale('/ai-engineering-services', locale)} />
+        <Projects content={content.projects} />
         <Journey content={content.journey} />
         <ContactCta content={content.contact} />
       </div>

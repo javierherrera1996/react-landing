@@ -55,6 +55,41 @@ export const Services: React.FC<{ content: HomeContent['services']; servicesHref
   </Section>
 );
 
+export const Projects: React.FC<{ content: HomeContent['projects'] }> = ({ content }) => (
+  <Section id="proyectos" title={content.title} lead={content.lead}>
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {content.items.map(p => (
+        <article key={p.title} className="l-card l-card--lift flex flex-col gap-4 p-7">
+          <span className="font-mono text-xs text-[#9FB4D8]">{p.context}</span>
+          <h3 className="text-xl font-semibold leading-snug">{p.title}</h3>
+          <p className="text-[15px] font-light leading-relaxed text-[#A3AABB]">{p.text}</p>
+          {p.results && (
+            <ul className="flex flex-wrap gap-2">
+              {p.results.map(r => (
+                <li key={r} className="l-grad-text text-[15px] font-semibold">
+                  {r}
+                </li>
+              ))}
+            </ul>
+          )}
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-2" aria-label="Tecnologías">
+            {p.stack.map(t => (
+              <li key={t} className="rounded-full border border-white/[0.12] px-2.5 py-1 font-mono text-[11px] text-[#C3C8D4]">
+                {t}
+              </li>
+            ))}
+          </ul>
+          {p.link && (
+            <a href={p.link.href} target="_blank" rel="noopener noreferrer" className="self-start text-sm text-[#64D2FF] hover:text-white">
+              {p.link.label} ›
+            </a>
+          )}
+        </article>
+      ))}
+    </div>
+  </Section>
+);
+
 export const Journey: React.FC<{ content: HomeContent['journey'] }> = ({ content }) => (
   <Section id="trayectoria" title={content.title} lead={content.lead}>
     <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">
