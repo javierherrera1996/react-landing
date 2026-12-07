@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { getServicesPageSchema } from '../utils/structuredData';
 import { useLocale } from 'next-intl';
 import { PAGE_META } from '../utils/seoConstants';
+import { getLocaleStaticProps } from '../utils/i18nStatic';
 
 const AiEngineeringPage: React.FC = () => {
   const locale = useLocale();
@@ -224,4 +225,6 @@ const AiEngineeringPage: React.FC = () => {
   );
 };
 
-export default AiEngineeringPage; 
+export default AiEngineeringPage;
+
+export const getStaticProps = getLocaleStaticProps('es');

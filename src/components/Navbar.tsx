@@ -3,13 +3,13 @@ import { useTranslations } from 'next-intl';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/router';
 import Link from 'next/link';
+import { localeFromPath, withLocale } from '../utils/i18nStatic';
 
 const Navbar: React.FC = () => {
   const t = useTranslations('menu');
   const router = useRouter();
-  const currentLocale = router.locale || 'es';
+  const currentLocale = localeFromPath(router.asPath);
   const otherLocale = currentLocale === 'es' ? 'en' : 'es';
-  const switchTo = currentLocale === 'es' ? '/en' : '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -31,15 +31,8 @@ const Navbar: React.FC = () => {
     { name: t('contact'), path: '/#contact-section', icon: 'fas fa-envelope' },
   ];
 
-  const getLocalePath = (locale: string) => {
-    if (locale === 'es') {
-      // Quita /en del path si existe
-      return router.asPath.replace(/^\/en(\/|$)/, '/') || '/';
-    } else {
-      // Si ya empieza con /en, no dupliques
-      return router.asPath.startsWith('/en') ? router.asPath : `/en${router.asPath}`;
-    }
-  };
+  // Misma página en el otro idioma (/academia <-> /en/academia)
+  const getLocalePath = (locale: 'es' | 'en') => withLocale(router.asPath, locale);
 
   return (
     <motion.header
@@ -53,7 +46,7 @@ const Navbar: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="flex justify-between items-center">
           {/* Logo */}
-          <Link href="/" locale={currentLocale} legacyBehavior>
+          <Link href={withLocale('/', currentLocale)} legacyBehavior>
             <a className="text-white-safe text-xl font-bold">Javier Herrera</a>
           </Link>
 
@@ -67,7 +60,7 @@ const Navbar: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 * index, duration: 0.5 }}
                 >
-                  <Link href={item.path} locale={currentLocale} legacyBehavior scroll={false}>
+                  <Link href={withLocale(item.path, currentLocale)} legacyBehavior scroll={false}>
                     <a className="text-white-safe hover:text-accent flex items-center gap-2">
                       <i className={`${item.icon}`}></i>
                       {item.name}
@@ -79,7 +72,6 @@ const Navbar: React.FC = () => {
               <li>
                 <Link
                   href={getLocalePath(otherLocale)}
-                  locale={otherLocale}
                   scroll={false}
                   legacyBehavior
                 >
@@ -125,7 +117,7 @@ const Navbar: React.FC = () => {
                   exit={{ opacity: 0, x: -20 }}
                   transition={{ duration: 0.2, delay: index * 0.05 }}
                 >
-                  <Link href={item.path} locale={currentLocale} legacyBehavior scroll={false}>
+                  <Link href={withLocale(item.path, currentLocale)} legacyBehavior scroll={false}>
                     <a
                       className="text-white-safe hover:text-accent block py-2 flex items-center gap-2"
                       onClick={() => setMobileMenuOpen(false)}
@@ -140,7 +132,6 @@ const Navbar: React.FC = () => {
               <li>
                 <Link
                   href={getLocalePath(otherLocale)}
-                  locale={otherLocale}
                   scroll={false}
                   legacyBehavior
                 >

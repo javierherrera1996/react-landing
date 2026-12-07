@@ -10,8 +10,6 @@
     "lint": "yarn run -T prettier --write './src/**/*.{js,jsx,json,ts,tsx}' && eslint './src/**/*.{js,jsx,ts,tsx}' --fix --max-warnings=0",
     "start": "next start",
     "sitemap": "yarn next-sitemap",
-    "predeploy": "NODE_ENV=production npm run build",
-    "deploy": "touch out/.nojekyll && gh-pages -d out --dotfiles",
     "postbuild": "npx next-sitemap"
   },
   "dependencies": {

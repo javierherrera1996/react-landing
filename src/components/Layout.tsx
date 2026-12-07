@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
+import { localeFromPath, stripLocale } from '../utils/i18nStatic';
 import { 
   SITE_NAME, 
   SITE_DESCRIPTION, 
@@ -56,10 +57,13 @@ const Layout: React.FC<LayoutProps> = ({
   children 
 }) => {
   const router = useRouter();
-  const locale = router.locale || 'es';
+  const locale = localeFromPath(router.asPath);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
-  const canonicalUrl = canonical ? `${siteUrl}${canonical}` : getCanonicalUrl(router.asPath);
-  const path = router.asPath === '/' ? '' : router.asPath;
+  const pagePath = router.asPath.split(/[?#]/)[0] ?? '/';
+  const canonicalUrl = canonical ? `${siteUrl}${canonical}` : getCanonicalUrl(pagePath);
+  // Ruta sin el prefijo de idioma, para armar los enlaces alternos es/en
+  const basePath = stripLocale(pagePath);
+  const path = basePath;
   
   // Default alternate languages if not provided
   const langs = alternateLanguages || getAlternateLanguages(path);

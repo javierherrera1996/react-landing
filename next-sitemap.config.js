@@ -1,7 +1,7 @@
 module.exports = {
-  siteUrl: 'https://javierherreraai.com',
+  siteUrl: 'https://www.javierherreraai.com',
   generateRobotsTxt: true,
-  exclude: ['/404*', '/500*', '/api/*', '/_next/*'],
+  exclude: ['/404*', '/500*', '/api/*', '/_next/*', '/test'],
   robotsTxtOptions: {
     policies: [
       {
@@ -10,7 +10,7 @@ module.exports = {
       },
       {
         userAgent: '*',
-        disallow: ['/404', '/500', '/api/', '/_next/static/'],
+        disallow: ['/404', '/500'],
       },
       {
         userAgent: 'AhrefsBot',
@@ -20,9 +20,6 @@ module.exports = {
         userAgent: 'SemrushBot',
         crawlDelay: 10,
       },
-    ],
-    additionalSitemaps: [
-      'https://javierherreraai.com/sitemap.xml',
     ],
   },
   changefreq: 'weekly',
@@ -38,7 +35,7 @@ module.exports = {
       priority = 1.0;
     } 
     // Las páginas principales tienen prioridad alta
-    else if (path === '/ai-engineering-services') {
+    else if (path === '/ai-engineering-services' || path === '/en') {
       priority = 0.9;
     }
     // Las páginas de blog tendrían prioridad media-alta
