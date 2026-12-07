@@ -1,6 +1,5 @@
 import React, { ReactNode } from 'react';
 import Head from 'next/head';
-import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import { localeFromPath, stripLocale } from '../utils/i18nStatic';
 import { 
@@ -16,9 +15,7 @@ import {
   getAlternateLanguages
 } from '../utils/seoConstants';
 
-// Importar Navbar sin SSR
-const Navbar = dynamic(() => import('./Navbar'), { ssr: false });
-// Importar Footer directamente en lugar de usar dynamic import
+import Navbar from './Navbar';
 import Footer from './Footer';
 
 interface LayoutProps {
@@ -121,7 +118,7 @@ const Layout: React.FC<LayoutProps> = ({
         
         {/* Google Fonts */}
         <link 
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" 
+          href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" 
           rel="stylesheet"
         />
         

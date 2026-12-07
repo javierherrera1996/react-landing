@@ -47,13 +47,14 @@
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-    to bottom,
-    rgb(var(--background-start-rgb)),
-    rgb(var(--background-end-rgb))
-  );
+  color: #F5F5F7;
+  background: #03040A;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 /* Estilos para la barra de desplazamiento */
@@ -227,3 +228,262 @@ label {
   font-size: 0.875rem;
   margin-top: 0.25rem;
 } 
+/* ------------------------------------------------------------------
+   Rediseño "L · Red neuronal" (diciembre 2026)
+   Fondo casi negro, vidrio esmerilado y acentos cian #64D2FF y violeta #BF5AF2.
+   ------------------------------------------------------------------ */
+.l-page {
+  background: #03040A;
+  color: #F5F5F7;
+}
+
+/* Quita la sangría que la regla global de listas pone en el inicio.
+   :where() deja la especificidad igual a la regla global, así las clases de Tailwind (p-6, mt-auto) siguen ganando. */
+:where(.l-page) ul,
+:where(.l-page) ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.l-eyebrow {
+  margin: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.l-h2 {
+  margin: 0;
+  font-size: clamp(34px, 5vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+
+.l-grad-text {
+  background: linear-gradient(100deg, #64D2FF 0%, #BF5AF2 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.l-glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.l-panel {
+  border-radius: 32px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.l-card {
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.l-card--accent {
+  background: linear-gradient(160deg, rgba(100, 210, 255, 0.14), rgba(191, 90, 242, 0.06));
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.l-card--lift {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.l-card--lift:hover {
+  transform: translateY(-3px);
+  border-color: rgba(100, 210, 255, 0.35);
+}
+
+/* Botones */
+.l-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
+}
+
+.l-btn--sm {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.l-btn--primary {
+  background: linear-gradient(135deg, #64D2FF, #BF5AF2);
+  color: #03040A;
+  box-shadow: 0 0 40px rgba(100, 210, 255, 0.35);
+}
+
+.l-btn--primary:hover {
+  color: #03040A;
+  box-shadow: 0 0 56px rgba(191, 90, 242, 0.45);
+  transform: translateY(-1px);
+}
+
+.l-btn--sm.l-btn--primary {
+  box-shadow: none;
+}
+
+.l-btn--ghost {
+  font-weight: 500;
+  color: #F5F5F7;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.l-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Inicio */
+.l-hero {
+  background: radial-gradient(ellipse 80% 70% at 72% 45%, #0e1a4a 0%, #060818 45%, #03040a 75%);
+}
+
+.l-hero__veil {
+  background: radial-gradient(ellipse 55% 60% at 22% 55%, rgba(3, 4, 10, 0.88), rgba(3, 4, 10, 0) 70%);
+}
+
+.l-hub__ring {
+  background: conic-gradient(from 0deg, #64D2FF, #BF5AF2, transparent 55%, #64D2FF);
+  -webkit-mask-image: radial-gradient(circle, transparent 66%, #000 67%);
+  mask-image: radial-gradient(circle, transparent 66%, #000 67%);
+  animation: l-spin 10s linear infinite;
+}
+
+.l-hub__photo {
+  animation: l-breath 6s ease-in-out infinite;
+}
+
+/* Grafo del agente */
+.l-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 120px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(10, 14, 30, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.l-node__label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: #F5F5F7;
+}
+
+.l-node__hint {
+  font-size: 12px;
+  color: #A3AABB;
+}
+
+.l-node--cyan {
+  border-color: rgba(100, 210, 255, 0.5);
+  box-shadow: 0 0 24px rgba(100, 210, 255, 0.25);
+}
+
+.l-node--cyan .l-node__label {
+  color: #64D2FF;
+}
+
+.l-node--violet {
+  border-color: rgba(191, 90, 242, 0.55);
+  box-shadow: 0 0 24px rgba(191, 90, 242, 0.25);
+}
+
+.l-node--violet .l-node__label {
+  color: #D9A8FF;
+}
+
+.l-node--solid {
+  min-width: 110px;
+  border: 0;
+  background: linear-gradient(135deg, #64D2FF, #BF5AF2);
+}
+
+.l-node--solid .l-node__label,
+.l-node--solid .l-node__hint {
+  color: #03040A;
+}
+
+.l-node--solid .l-node__label {
+  font-weight: 500;
+}
+
+/* Cierre con estrellas */
+.l-cta {
+  background: radial-gradient(ellipse at 50% 0%, #142057, #060818 70%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.l-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 25% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 35%, #9fd8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 55% 80%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 70% 25%, #d9a8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 82% 60%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 15%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 15% 88%, #9fd8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 50%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 12%, #fff 50%, transparent 51%);
+  animation: l-twinkle 4s ease-in-out infinite;
+}
+
+@keyframes l-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes l-breath {
+  0%,
+  100% {
+    box-shadow: 0 0 60px rgba(191, 90, 242, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 110px rgba(100, 210, 255, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+}
+
+@keyframes l-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .l-hub__ring,
+  .l-hub__photo,
+  .l-stars {
+    animation: none;
+  }
+  .l-pulses {
+    display: none;
+  }
+}

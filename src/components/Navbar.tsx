@@ -1,155 +1,135 @@
-import React, { useState, useEffect } from 'react';
-import { useTranslations } from 'next-intl';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useRouter } from 'next/router';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/router';
 import { localeFromPath, withLocale } from '../utils/i18nStatic';
 
+/** Menú flotante de vidrio (diseño "L · Red neuronal"), igual en todas las páginas. */
+
+const LABELS = {
+  es: {
+    services: 'Servicios',
+    projects: 'Proyectos',
+    journey: 'Trayectoria',
+    academy: 'Academia',
+    book: 'Reservar sesión',
+    nav: 'Principal',
+    open: 'Abrir menú',
+    close: 'Cerrar menú',
+    lang: 'Read in English',
+  },
+  en: {
+    services: 'Services',
+    projects: 'Projects',
+    journey: 'Experience',
+    academy: 'Academy',
+    book: 'Book a session',
+    nav: 'Main',
+    open: 'Open menu',
+    close: 'Close menu',
+    lang: 'Ver en español',
+  },
+} as const;
+
+const Logo: React.FC = () => (
+  <span aria-hidden="true" className="relative h-7 w-7 shrink-0">
+    <span className="absolute left-0.5 top-3 h-1.5 w-1.5 rounded-full bg-[#64D2FF]" />
+    <span className="absolute left-[18px] top-[3px] h-1.5 w-1.5 rounded-full bg-[#BF5AF2]" />
+    <span className="absolute left-[19px] top-5 h-1.5 w-1.5 rounded-full bg-[#F5F5F7]" />
+  </span>
+);
+
 const Navbar: React.FC = () => {
-  const t = useTranslations('menu');
   const router = useRouter();
-  const currentLocale = localeFromPath(router.asPath);
-  const otherLocale = currentLocale === 'es' ? 'en' : 'es';
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const locale = localeFromPath(router.asPath);
+  const other = locale === 'es' ? 'en' : 'es';
+  const t = LABELS[locale];
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const close = () => setOpen(false);
+    router.events.on('routeChangeStart', close);
+    return () => router.events.off('routeChangeStart', close);
+  }, [router.events]);
 
-  const menuItems = [
-    { name: t('home'), path: '/', icon: 'fas fa-home' },
-    { name: t('skills'), path: '/#skills', icon: 'fas fa-brain' },
-    { name: t('usecases'), path: '/#use-cases', icon: 'fas fa-lightbulb' },
-    { name: t('experience'), path: '/#experience', icon: 'fas fa-briefcase' },
-    { name: t('education'), path: '/#education', icon: 'fas fa-graduation-cap' },
-    { name: 'Academia', path: '/academia', icon: 'fas fa-chalkboard-teacher' },
-    { name: t('contact'), path: '/#contact-section', icon: 'fas fa-envelope' },
+  const links = [
+    { label: t.services, href: withLocale('/#servicios', locale) },
+    { label: t.projects, href: withLocale('/#proyectos', locale) },
+    { label: t.journey, href: withLocale('/#trayectoria', locale) },
+    { label: t.academy, href: withLocale('/academia', locale) },
   ];
-
-  // Misma página en el otro idioma (/academia <-> /en/academia)
-  const getLocalePath = (locale: 'es' | 'en') => withLocale(router.asPath, locale);
+  const langSwitch = (
+    <Link
+      href={withLocale(router.asPath, other)}
+      scroll={false}
+      aria-label={t.lang}
+      className="inline-flex min-h-[44px] items-center font-mono text-xs text-[#C3C8D4] hover:text-white"
+    >
+      <span className={locale === 'es' ? 'text-white' : ''}>ES</span>
+      <span className="px-1.5 text-white/30">·</span>
+      <span className={locale === 'en' ? 'text-white' : ''}>EN</span>
+    </Link>
+  );
 
   return (
-    <motion.header
-      className={`py-4 fixed w-full z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-primary-dark bg-opacity-95 shadow-lg' : 'bg-transparent'
-      }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="container mx-auto px-4">
-        <div className="flex justify-between items-center">
-          {/* Logo */}
-          <Link href={withLocale('/', currentLocale)} legacyBehavior>
-            <a className="text-white-safe text-xl font-bold">Javier Herrera</a>
+    <div className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+      <header className="l-glass mx-auto max-w-[1160px] rounded-[28px] py-2 pl-5 pr-2">
+        <div className="flex items-center justify-between gap-6">
+          <Link href={withLocale('/', locale)} className="flex items-center gap-3 text-[15px] font-semibold text-[#F5F5F7]">
+            <Logo />
+            Javier Herrera
           </Link>
 
-          {/* Desktop Menu */}
-          <nav className="hidden md:block">
-            <ul className="flex space-x-4 items-center">
-              {menuItems.map((item, index) => (
-                <motion.li
-                  key={item.name}
-                  initial={{ opacity: 0, y: -20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * index, duration: 0.5 }}
-                >
-                  <Link href={withLocale(item.path, currentLocale)} legacyBehavior scroll={false}>
-                    <a className="text-white-safe hover:text-accent flex items-center gap-2">
-                      <i className={`${item.icon}`}></i>
-                      {item.name}
-                    </a>
-                  </Link>
-                </motion.li>
-              ))}
-              {/* Botón cambio idioma desktop */}
-              <li>
-                <Link
-                  href={getLocalePath(otherLocale)}
-                  scroll={false}
-                  legacyBehavior
-                >
-                  <a
-                    className="ml-4 px-3 py-1 rounded bg-accent text-white hover:bg-accent/90 transition-colors font-semibold"
-                    aria-label="Cambiar idioma"
-                  >
-                    {otherLocale === 'en' ? 'English' : 'Español'}
-                  </a>
-                </Link>
-              </li>
-            </ul>
+          <nav aria-label={t.nav} className="hidden items-center gap-6 text-sm lg:flex">
+            {links.map(l => (
+              <Link key={l.href} href={l.href} className="text-[#C3C8D4] transition-colors hover:text-white">
+                {l.label}
+              </Link>
+            ))}
+            {langSwitch}
+            <Link href={withLocale('/#contacto', locale)} className="l-btn l-btn--primary l-btn--sm">
+              {t.book}
+            </Link>
           </nav>
 
-          {/* Botón hamburguesa mobile */}
-          <motion.button
-            className="md:hidden text-white-safe ml-2"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            whileTap={{ scale: 0.95 }}
-            aria-label="Abrir menú"
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#F5F5F7] hover:bg-white/10 lg:hidden"
+            aria-expanded={open}
+            aria-controls="menu-movil"
+            aria-label={open ? t.close : t.open}
+            onClick={() => setOpen(v => !v)}
           >
-            <i className={`fas ${mobileMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`}></i>
-          </motion.button>
+            <span aria-hidden="true" className="relative block h-3 w-5">
+              <span className={`absolute left-0 h-px w-5 bg-current transition-transform ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
+              <span className={`absolute left-0 top-1.5 h-px w-5 bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute left-0 h-px w-5 bg-current transition-transform ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+            </span>
+          </button>
         </div>
-      </div>
 
-      {/* Menú móvil */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            className="md:hidden bg-primary-dark shadow-lg absolute top-full left-0 w-full"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-          >
-            <ul className="py-4 px-6 space-y-3">
-              {menuItems.map((item, index) => (
-                <motion.li
-                  key={item.name}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  transition={{ duration: 0.2, delay: index * 0.05 }}
-                >
-                  <Link href={withLocale(item.path, currentLocale)} legacyBehavior scroll={false}>
-                    <a
-                      className="text-white-safe hover:text-accent block py-2 flex items-center gap-2"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      <i className={`${item.icon}`}></i>
-                      {item.name}
-                    </a>
-                  </Link>
-                </motion.li>
-              ))}
-              {/* Botón cambio idioma mobile */}
-              <li>
-                <Link
-                  href={getLocalePath(otherLocale)}
-                  scroll={false}
-                  legacyBehavior
-                >
-                  <a
-                    className="w-full mt-2 px-3 py-2 rounded bg-accent text-white hover:bg-accent/90 transition-colors font-semibold"
-                    aria-label="Cambiar idioma"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {otherLocale === 'en' ? 'English' : 'Español'}
-                  </a>
-                </Link>
-              </li>
-            </ul>
-          </motion.div>
+        {open && (
+          <nav id="menu-movil" aria-label={t.nav} className="flex flex-col gap-1 pb-3 pr-3 pt-3 lg:hidden">
+            {links.map(l => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center text-[15px] text-[#C3C8D4] hover:text-white"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              {langSwitch}
+              <Link href={withLocale('/#contacto', locale)} onClick={() => setOpen(false)} className="l-btn l-btn--primary l-btn--sm">
+                {t.book}
+              </Link>
+            </div>
+          </nav>
         )}
-      </AnimatePresence>
-    </motion.header>
+      </header>
+    </div>
   );
 };
 
-export default Navbar; 
+export default Navbar;

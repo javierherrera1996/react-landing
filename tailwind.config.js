@@ -45,7 +45,7 @@ module.exports = {
         'dark-overlay': 'rgba(18, 18, 18, 0.85)',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Sora', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
         display: ['Metropolis', 'Inter', 'system-ui', 'sans-serif'],
       },
