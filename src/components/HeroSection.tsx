@@ -175,7 +175,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
               transition={{ type: "spring", stiffness: 200 }}
             >
               <img 
-                src= "images/perfil.jpeg" 
+                src="/images/perfil.jpeg" 
                 alt="Javier Herrera" 
                 className="w-full h-full object-cover"
               />
