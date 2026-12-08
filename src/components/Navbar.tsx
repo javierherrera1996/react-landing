@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
-import { localeFromPath, withLocale } from '../utils/i18nStatic';
+import {useRouter} from 'next/router';
+import {localeFromPath, withLocale} from '../utils/i18nStatic';
 
-/** Menú flotante de vidrio (diseño "L · Red neuronal"), igual en todas las páginas. */
+/** Menú del tema Dusk, igual en todas las páginas. */
 
 const LABELS = {
   es: {
@@ -30,13 +30,8 @@ const LABELS = {
   },
 } as const;
 
-const Logo: React.FC = () => (
-  <span aria-hidden="true" className="relative h-7 w-7 shrink-0">
-    <span className="absolute left-0.5 top-3 h-1.5 w-1.5 rounded-full bg-[#64D2FF]" />
-    <span className="absolute left-[18px] top-[3px] h-1.5 w-1.5 rounded-full bg-[#BF5AF2]" />
-    <span className="absolute left-[19px] top-5 h-1.5 w-1.5 rounded-full bg-[#F5F5F7]" />
-  </span>
-);
+/** Esfera de color del logo, como la del tema Dusk. */
+const Logo: React.FC = () => <span aria-hidden="true" className="d-orb" />;
 
 const Navbar: React.FC = () => {
   const router = useRouter();
@@ -44,6 +39,7 @@ const Navbar: React.FC = () => {
   const other = locale === 'es' ? 'en' : 'es';
   const t = LABELS[locale];
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const close = () => setOpen(false);
@@ -51,77 +47,109 @@ const Navbar: React.FC = () => {
     return () => router.events.off('routeChangeStart', close);
   }, [router.events]);
 
+  // Arriba de cada página hay cielo claro: el menú va transparente con texto oscuro.
+  // Al bajar se vuelve una barra oscura con texto claro.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const solid = scrolled || open;
   const links = [
-    { label: t.services, href: withLocale('/#servicios', locale) },
-    { label: t.projects, href: withLocale('/#proyectos', locale) },
-    { label: t.journey, href: withLocale('/#trayectoria', locale) },
-    { label: t.academy, href: withLocale('/academia', locale) },
+    {label: t.services, href: withLocale('/#servicios', locale)},
+    {label: t.projects, href: withLocale('/#proyectos', locale)},
+    {label: t.journey, href: withLocale('/#trayectoria', locale)},
+    {label: t.academy, href: withLocale('/academia', locale)},
   ];
+  const linkClass = `transition-opacity ${
+    solid ? 'text-dusk-muted hover:text-dusk-text' : 'text-dusk-ink opacity-75 hover:opacity-100'
+  }`;
   const langSwitch = (
     <Link
       href={withLocale(router.asPath, other)}
       scroll={false}
       aria-label={t.lang}
-      className="inline-flex min-h-[44px] items-center font-mono text-xs text-[#C3C8D4] hover:text-white"
-    >
-      <span className={locale === 'es' ? 'text-white' : ''}>ES</span>
-      <span className="px-1.5 text-white/30">·</span>
-      <span className={locale === 'en' ? 'text-white' : ''}>EN</span>
+      className={`inline-flex min-h-[44px] items-center text-[13px] font-semibold ${
+        solid ? 'text-dusk-faint' : 'text-dusk-ink-soft'
+      }`}>
+      <span className={locale === 'es' ? (solid ? 'text-dusk-text' : 'text-dusk-ink') : ''}>ES</span>
+      <span className="px-1.5 opacity-40">·</span>
+      <span className={locale === 'en' ? (solid ? 'text-dusk-text' : 'text-dusk-ink') : ''}>EN</span>
     </Link>
   );
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
-      <header className="l-glass mx-auto max-w-[1160px] rounded-[28px] py-2 pl-5 pr-2">
-        <div className="flex items-center justify-between gap-6">
-          <Link href={withLocale('/', locale)} className="flex items-center gap-3 text-[15px] font-semibold text-[#F5F5F7]">
+    <div className={`d-nav fixed inset-x-0 top-0 z-50 ${solid ? 'd-nav--solid text-dusk-text' : 'text-dusk-ink'}`}>
+      <header className="mx-auto max-w-[1200px] px-6 sm:px-8">
+        <div className="flex h-[72px] items-center justify-between gap-6">
+          <Link
+            href={withLocale('/', locale)}
+            className="flex items-center gap-2.5 font-display text-[19px] font-medium tracking-[-0.01em]">
             <Logo />
             Javier Herrera
           </Link>
 
-          <nav aria-label={t.nav} className="hidden items-center gap-6 text-sm lg:flex">
+          <nav
+            aria-label={t.nav}
+            className="hidden flex-1 items-center justify-center gap-9 text-[15px] font-medium lg:flex">
             {links.map(l => (
-              <Link key={l.href} href={l.href} className="text-[#C3C8D4] transition-colors hover:text-white">
+              <Link key={l.href} href={l.href} className={linkClass}>
                 {l.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="hidden items-center gap-5 lg:flex">
             {langSwitch}
-            <Link href={withLocale('/#contacto', locale)} className="l-btn l-btn--primary l-btn--sm">
+            <Link href={withLocale('/#contacto', locale)} className="d-btn d-btn--accent">
               {t.book}
             </Link>
-          </nav>
+          </div>
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-[#F5F5F7] hover:bg-white/10 lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             aria-label={open ? t.close : t.open}
-            onClick={() => setOpen(v => !v)}
-          >
+            onClick={() => setOpen(v => !v)}>
             <span aria-hidden="true" className="relative block h-3 w-5">
-              <span className={`absolute left-0 h-px w-5 bg-current transition-transform ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
-              <span className={`absolute left-0 top-1.5 h-px w-5 bg-current transition-opacity ${open ? 'opacity-0' : ''}`} />
-              <span className={`absolute left-0 h-px w-5 bg-current transition-transform ${open ? 'top-1.5 -rotate-45' : 'top-3'}`} />
+              <span
+                className={`absolute left-0 h-px w-5 bg-current transition-transform ${
+                  open ? 'top-1.5 rotate-45' : 'top-0'
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-1.5 h-px w-5 bg-current transition-opacity ${open ? 'opacity-0' : ''}`}
+              />
+              <span
+                className={`absolute left-0 h-px w-5 bg-current transition-transform ${
+                  open ? 'top-1.5 -rotate-45' : 'top-3'
+                }`}
+              />
             </span>
           </button>
         </div>
 
         {open && (
-          <nav id="menu-movil" aria-label={t.nav} className="flex flex-col gap-1 pb-3 pr-3 pt-3 lg:hidden">
+          <nav id="menu-movil" aria-label={t.nav} className="flex flex-col gap-1 pb-5 lg:hidden">
             {links.map(l => (
               <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-[44px] items-center text-[15px] text-[#C3C8D4] hover:text-white"
-              >
+                className="flex min-h-[44px] items-center text-[16px] text-dusk-muted hover:text-dusk-text">
                 {l.label}
               </Link>
             ))}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-3">
               {langSwitch}
-              <Link href={withLocale('/#contacto', locale)} onClick={() => setOpen(false)} className="l-btn l-btn--primary l-btn--sm">
+              <Link
+                href={withLocale('/#contacto', locale)}
+                onClick={() => setOpen(false)}
+                className="d-btn d-btn--accent">
                 {t.book}
               </Link>
             </div>

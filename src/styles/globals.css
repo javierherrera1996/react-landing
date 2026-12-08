@@ -88,7 +88,7 @@ a {
   transition: all 0.3s ease;
 }
 
-a:hover {
+:where(a):hover {
   opacity: 0.8;
 }
 
@@ -98,7 +98,7 @@ button {
   transition: all 0.3s ease;
 }
 
-button:hover {
+:where(button):hover {
   transform: translateY(-2px);
 }
 
@@ -133,30 +133,30 @@ img {
 }
 
 /* Estilos para las secciones */
-section {
+:where(section) {
   padding: 4rem 0;
 }
 
 /* Estilos para los títulos */
-h1, h2, h3, h4, h5, h6 {
+:where(h1, h2, h3, h4, h5, h6) {
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 1rem;
 }
 
 /* Estilos para los párrafos */
-p {
+:where(p) {
   margin-bottom: 1rem;
   line-height: 1.6;
 }
 
 /* Estilos para las listas */
-ul, ol {
+:where(ul, ol) {
   margin-bottom: 1rem;
   padding-left: 1.5rem;
 }
 
-li {
+:where(li) {
   margin-bottom: 0.5rem;
 }
 
@@ -229,248 +229,417 @@ label {
   margin-top: 0.25rem;
 } 
 /* ------------------------------------------------------------------
-   Rediseño "L · Red neuronal" (diciembre 2026)
-   Fondo casi negro, vidrio esmerilado y acentos cian #64D2FF y violeta #BF5AF2.
+   Tema "Dusk" (diciembre 2026), basado en usehallmark.com/themes/dusk.
+   Fondo pizarra, texto marfil, acento lavanda y un toque durazno;
+   fotos de atardecer arriba y al cierre, tarjetas de vidrio oscuro
+   y paneles claros tipo "papel". Fuentes: Wix Madefor Display y Text.
    ------------------------------------------------------------------ */
-.l-page {
-  background: #03040A;
-  color: #F5F5F7;
+:root {
+  --d-bg: oklch(0.175 0.014 268);
+  --d-surface: oklch(0.205 0.016 268);
+  --d-raised: oklch(0.24 0.018 268);
+  --d-line: oklch(1 0 0 / 0.08);
+  --d-line-strong: oklch(1 0 0 / 0.14);
+  --d-text: oklch(0.96 0.006 75);
+  --d-muted: oklch(0.76 0.012 268);
+  --d-faint: oklch(0.62 0.014 268);
+  --d-ink: oklch(0.22 0.022 268);
+  --d-ink-soft: oklch(0.36 0.025 268);
+  --d-accent: oklch(0.77 0.1 274);
+  --d-accent-ink: oklch(0.19 0.035 274);
+  --d-accent-deep: oklch(0.5 0.14 274);
+  --d-warm: oklch(0.8 0.11 62);
+  --d-warm-deep: oklch(0.55 0.13 50);
+  --d-paper: oklch(0.925 0.012 80);
+  --d-card: oklch(0.985 0.004 80);
+  --d-font-display: 'Wix Madefor Display', ui-sans-serif, system-ui, sans-serif;
+  --d-font-text: 'Wix Madefor Text', ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Quita la sangría que la regla global de listas pone en el inicio.
-   :where() deja la especificidad igual a la regla global, así las clases de Tailwind (p-6, mt-auto) siguen ganando. */
-:where(.l-page) ul,
-:where(.l-page) ol {
+body {
+  color: var(--d-text);
+  background: var(--d-bg);
+  font-family: var(--d-font-text);
+}
+
+::selection {
+  background: oklch(0.77 0.1 274 / 0.35);
+  color: var(--d-text);
+}
+
+.d-page {
+  background: var(--d-bg);
+  color: var(--d-text);
+  font-family: var(--d-font-text);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Las reglas globales de arriba (márgenes de títulos y párrafos, sangría de listas,
+   padding de section) vienen de la plantilla original y van con :where() (especificidad
+   cero). Estas también, pero van después, así que ganan; y las clases de Tailwind
+   ganan a ambas. */
+:where(.d-page) :where(h1, h2, h3, h4, p, ul, ol, li, section) {
   margin: 0;
+}
+
+:where(.d-page) :where(ul, ol) {
   padding-left: 0;
   list-style: none;
 }
 
-.l-eyebrow {
-  margin: 0;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+:where(.d-page) section {
+  padding: 0;
 }
 
-.l-h2 {
-  margin: 0;
-  font-size: clamp(34px, 5vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  font-weight: 600;
-}
-
-.l-grad-text {
-  background: linear-gradient(100deg, #64D2FF 0%, #BF5AF2 70%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.l-glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-}
-
-.l-panel {
-  border-radius: 32px;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.l-card {
-  border-radius: 28px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(255, 255, 255, 0.11);
-}
-
-.l-card--accent {
-  background: linear-gradient(160deg, rgba(100, 210, 255, 0.14), rgba(191, 90, 242, 0.06));
-  border-color: rgba(255, 255, 255, 0.14);
-}
-
-.l-card--lift {
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-.l-card--lift:hover {
-  transform: translateY(-3px);
-  border-color: rgba(100, 210, 255, 0.35);
-}
-
-/* Botones */
-.l-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 52px;
-  padding: 0 26px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: box-shadow 0.25s ease, background-color 0.25s ease, transform 0.2s ease;
-}
-
-.l-btn--sm {
-  min-height: 44px;
-  padding: 0 18px;
-  font-size: 14px;
-}
-
-.l-btn--primary {
-  background: linear-gradient(135deg, #64D2FF, #BF5AF2);
-  color: #03040A;
-  box-shadow: 0 0 40px rgba(100, 210, 255, 0.35);
-}
-
-.l-btn--primary:hover {
-  color: #03040A;
-  box-shadow: 0 0 56px rgba(191, 90, 242, 0.45);
-  transform: translateY(-1px);
-}
-
-.l-btn--sm.l-btn--primary {
-  box-shadow: none;
-}
-
-.l-btn--ghost {
+:where(.d-page) :where(h1, h2, h3, h4) {
+  font-family: var(--d-font-display);
   font-weight: 500;
-  color: #F5F5F7;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  letter-spacing: -0.022em;
+  line-height: 1.1;
 }
 
-.l-btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
+:where(.d-page) a:hover {
+  opacity: 1;
 }
 
-/* Inicio */
-.l-hero {
-  background: radial-gradient(ellipse 80% 70% at 72% 45%, #0e1a4a 0%, #060818 45%, #03040a 75%);
+:where(.d-page) button:hover {
+  transform: none;
 }
 
-.l-hero__veil {
-  background: radial-gradient(ellipse 55% 60% at 22% 55%, rgba(3, 4, 10, 0.88), rgba(3, 4, 10, 0) 70%);
-}
-
-.l-hub__ring {
-  background: conic-gradient(from 0deg, #64D2FF, #BF5AF2, transparent 55%, #64D2FF);
-  -webkit-mask-image: radial-gradient(circle, transparent 66%, #000 67%);
-  mask-image: radial-gradient(circle, transparent 66%, #000 67%);
-  animation: l-spin 10s linear infinite;
-}
-
-.l-hub__photo {
-  animation: l-breath 6s ease-in-out infinite;
-}
-
-/* Grafo del agente */
-.l-node {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  min-width: 120px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  text-align: center;
-  background: rgba(10, 14, 30, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
-.l-node__label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  color: #F5F5F7;
-}
-
-.l-node__hint {
-  font-size: 12px;
-  color: #A3AABB;
-}
-
-.l-node--cyan {
-  border-color: rgba(100, 210, 255, 0.5);
-  box-shadow: 0 0 24px rgba(100, 210, 255, 0.25);
-}
-
-.l-node--cyan .l-node__label {
-  color: #64D2FF;
-}
-
-.l-node--violet {
-  border-color: rgba(191, 90, 242, 0.55);
-  box-shadow: 0 0 24px rgba(191, 90, 242, 0.25);
-}
-
-.l-node--violet .l-node__label {
-  color: #D9A8FF;
-}
-
-.l-node--solid {
-  min-width: 110px;
-  border: 0;
-  background: linear-gradient(135deg, #64D2FF, #BF5AF2);
-}
-
-.l-node--solid .l-node__label,
-.l-node--solid .l-node__hint {
-  color: #03040A;
-}
-
-.l-node--solid .l-node__label {
-  font-weight: 500;
-}
-
-/* Cierre con estrellas */
-.l-cta {
-  background: radial-gradient(ellipse at 50% 0%, #142057, #060818 70%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-.l-stars {
-  background-image:
-    radial-gradient(1.5px 1.5px at 10% 20%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 25% 70%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 40% 35%, #9fd8ff 50%, transparent 51%),
-    radial-gradient(1px 1px at 55% 80%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 70% 25%, #d9a8ff 50%, transparent 51%),
-    radial-gradient(1px 1px at 82% 60%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 92% 15%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 15% 88%, #9fd8ff 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 50%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 33% 12%, #fff 50%, transparent 51%);
-  animation: l-twinkle 4s ease-in-out infinite;
-}
-
-@keyframes l-spin {
-  to {
-    transform: rotate(360deg);
+/* Componentes del tema. Van en la capa "components" de Tailwind para que las clases
+   utilitarias (text-*, p-*, etc.) puedan ajustarlos en cada uso. */
+@layer components {
+  /* Tipografía */
+  .d-h1 {
+    font-size: clamp(40px, 5.4vw, 62px);
+    line-height: 1.02;
   }
-}
 
-@keyframes l-breath {
-  0%,
-  100% {
-    box-shadow: 0 0 60px rgba(191, 90, 242, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.12);
+  .d-h2 {
+    font-size: clamp(32px, 4.2vw, 44px);
+    line-height: 1.06;
   }
-  50% {
-    box-shadow: 0 0 110px rgba(100, 210, 255, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
-  }
-}
 
-@keyframes l-twinkle {
-  0%,
-  100% {
-    opacity: 0.35;
+  .d-lead {
+    font-size: clamp(17px, 1.6vw, 20px);
+    line-height: 1.5;
+    color: var(--d-muted);
   }
-  50% {
-    opacity: 1;
+
+  .d-num {
+    font-family: var(--d-font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Superficies */
+  .d-card {
+    border-radius: 18px;
+    background: var(--d-surface);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.06),
+      inset 0 0 0 1px oklch(1 0 0 / 0.06),
+      0 30px 60px -30px oklch(0.08 0.02 268 / 0.7);
+  }
+
+  .d-card--lift {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .d-card--lift:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.08),
+      inset 0 0 0 1px oklch(0.77 0.1 274 / 0.28),
+      0 30px 60px -30px oklch(0.08 0.02 268 / 0.8);
+  }
+
+  .d-glass {
+    border-radius: 18px;
+    background: oklch(0.22 0.018 268 / 0.58);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    backdrop-filter: blur(22px) saturate(1.35);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.1),
+      inset 0 0 0 1px oklch(1 0 0 / 0.06),
+      0 30px 70px -30px oklch(0.08 0.02 268 / 0.75);
+  }
+
+  .d-paper {
+    border-radius: 24px;
+    color: var(--d-ink);
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 0%, oklch(0.97 0.008 80), oklch(0.97 0.008 80 / 0) 70%),
+      var(--d-paper);
+  }
+
+  .d-paper-card {
+    border-radius: 14px;
+    color: var(--d-ink);
+    background: var(--d-card);
+    box-shadow:
+      0 0 0 1px oklch(0.22 0.022 268 / 0.06),
+      0 22px 40px -22px oklch(0.3 0.03 268 / 0.4);
+  }
+
+  /* Fondo de cielo (las cabeceras de cada página). Foto "sea of clouds" de Paxson Woelber
+     en Unsplash (licencia Unsplash): public/images/dusk-cielo.jpg */
+  .d-sky {
+    color: var(--d-ink);
+    background-color: oklch(0.82 0.05 255);
+    background-image:
+      linear-gradient(180deg, oklch(0.175 0.014 268 / 0) 55%, oklch(0.175 0.014 268 / 0.55) 82%, var(--d-bg) 99%),
+      url('/images/dusk-cielo.jpg');
+    background-size: cover;
+    background-position: center 78%;
+  }
+
+  .d-sky--short {
+    background-position: center 35%;
+  }
+
+  /* Banda de foto del cierre */
+  .d-photo-band {
+    background-color: oklch(0.3 0.03 40);
+    background-image:
+      linear-gradient(180deg, var(--d-bg) 0%, oklch(0.175 0.014 268 / 0) 18%, oklch(0.175 0.014 268 / 0) 72%, var(--d-bg) 100%),
+      linear-gradient(90deg, oklch(0.175 0.014 268 / 0.45), oklch(0.175 0.014 268 / 0) 60%),
+      url('/images/dusk-cocora.jpg');
+    background-size: cover;
+    background-position: center 40%;
+  }
+
+  /* Botones */
+  .d-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  }
+
+  .d-btn--lg {
+    min-height: 52px;
+    padding: 0 24px;
+    font-size: 15px;
+  }
+
+  .d-btn--accent {
+    color: var(--d-accent-ink);
+    background: var(--d-accent);
+    box-shadow:
+      inset 0 1px 0 oklch(1 0 0 / 0.35),
+      0 1px 2px oklch(0.1 0.02 268 / 0.3);
+  }
+
+  .d-btn--accent:hover {
+    color: var(--d-accent-ink);
+    background: oklch(0.82 0.09 274);
+    transform: translateY(-1px);
+  }
+
+  .d-btn--ghost {
+    color: var(--d-text);
+    background: oklch(1 0 0 / 0.06);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.16);
+  }
+
+  .d-btn--ghost:hover {
+    color: var(--d-text);
+    background: oklch(1 0 0 / 0.12);
+  }
+
+  /* Sobre el cielo claro */
+  .d-btn--ink {
+    color: var(--d-ink);
+    background: oklch(1 0 0 / 0.38);
+    box-shadow: inset 0 0 0 1px oklch(0.22 0.022 268 / 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+
+  .d-btn--ink:hover {
+    color: var(--d-ink);
+    background: oklch(1 0 0 / 0.55);
+  }
+
+  .d-link {
+    color: var(--d-accent);
+    font-weight: 500;
+  }
+
+  .d-link:hover {
+    color: var(--d-text);
+  }
+
+  /* Piezas pequeñas */
+  .d-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--d-muted);
+    background: oklch(1 0 0 / 0.06);
+    box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.1);
+  }
+
+  .d-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: var(--d-accent);
+  }
+
+  .d-dot--warm {
+    background: var(--d-warm);
+  }
+
+  .d-chip {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--d-muted);
+    box-shadow: inset 0 0 0 1px var(--d-line-strong);
+  }
+
+  .d-initial {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--d-muted);
+    box-shadow: inset 0 0 0 1px var(--d-line-strong);
+  }
+
+  .d-orb {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle at 35% 30%, oklch(0.88 0.08 40), oklch(0.72 0.12 330) 55%, oklch(0.62 0.12 290));
+  }
+
+  /* Menú */
+  .d-nav {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+  }
+
+  .d-nav--solid {
+    background: oklch(0.175 0.014 268 / 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3);
+    backdrop-filter: blur(18px) saturate(1.3);
+    box-shadow: inset 0 -1px 0 var(--d-line);
+  }
+
+  /* Inicio: retrato con caracteres */
+  .d-portrait {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    background: oklch(0.2 0.02 268);
+  }
+
+  .d-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    filter: saturate(0.75) brightness(0.78) contrast(1.05);
+  }
+
+  .d-portrait::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(160deg, oklch(0.62 0.12 290 / 0.28), oklch(0.75 0.11 50 / 0.18) 60%, oklch(0.175 0.014 268 / 0.45));
+    mix-blend-mode: soft-light;
+  }
+
+  /* Grafo del agente */
+  .d-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 120px;
+    padding: 11px 16px;
+    border-radius: 12px;
+    text-align: center;
+    background: var(--d-raised);
+    box-shadow: inset 0 0 0 1px var(--d-line-strong), 0 12px 24px -12px oklch(0.08 0.02 268 / 0.7);
+  }
+
+  .d-node__label {
+    font-family: var(--d-font-display);
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--d-text);
+  }
+
+  .d-node__hint {
+    font-size: 12px;
+    color: var(--d-muted);
+  }
+
+  .d-node--accent {
+    box-shadow: inset 0 0 0 1px oklch(0.77 0.1 274 / 0.55), 0 0 28px oklch(0.77 0.1 274 / 0.18);
+  }
+
+  .d-node--accent .d-node__label {
+    color: var(--d-accent);
+  }
+
+  .d-node--warm {
+    box-shadow: inset 0 0 0 1px oklch(0.8 0.11 62 / 0.55), 0 0 28px oklch(0.8 0.11 62 / 0.16);
+  }
+
+  .d-node--warm .d-node__label {
+    color: var(--d-warm);
+  }
+
+  .d-node--solid {
+    background: var(--d-accent);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.35);
+  }
+
+  .d-node--solid .d-node__label,
+  .d-node--solid .d-node__hint {
+    color: var(--d-accent-ink);
+  }
+
+  /* Preguntas frecuentes */
+  .d-faq summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .d-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .d-faq summary .d-faq__icon {
+    transition: transform 0.2s ease;
+  }
+
+  .d-faq[open] summary .d-faq__icon {
+    transform: rotate(45deg);
   }
 }
 
@@ -478,12 +647,11 @@ label {
   html {
     scroll-behavior: auto;
   }
-  .l-hub__ring,
-  .l-hub__photo,
-  .l-stars {
-    animation: none;
-  }
-  .l-pulses {
+  .d-pulses {
     display: none;
+  }
+  .d-card--lift,
+  .d-btn {
+    transition: none;
   }
 }
