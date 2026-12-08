@@ -9,7 +9,7 @@ import { getLocaleStaticProps, withLocale, type SiteLocale } from '../utils/i18n
 import { getHomePageSchema } from '../utils/structuredData';
 import { PAGE_META } from '../utils/seoConstants';
 
-/** Página de inicio, diseño "L · Red neuronal" (ver src/components/home). */
+/** Página de inicio con el tema Dusk (ver src/components/home y las clases d-* de globals.css). */
 const HomePage: React.FC = () => {
   const locale: SiteLocale = useLocale() === 'en' ? 'en' : 'es';
   const content = homeContent[locale];
@@ -23,7 +23,7 @@ const HomePage: React.FC = () => {
       structuredData={getHomePageSchema()}
       language={locale}
     >
-      <div className="l-page">
+      <div className="d-page">
         <HomeHero content={content.hero} />
         <AgentFlow content={content.agent} />
         <Highlights content={content.highlights} />

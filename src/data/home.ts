@@ -12,7 +12,7 @@ export const CV_URL = { es: '/CV_JavierHerrera.pdf', en: '/CV_JavierHerrera_EN.p
 
 type AgentNode = { id: string; label: string; hint: string };
 type Highlight = { value: string; text: string; accent?: boolean };
-type Service = { tag: string; title: string; text: string; tone: 'cyan' | 'violet' };
+type Service = { tag: string; title: string; text: string; tone: 'accent' | 'warm' };
 type Role = { org: string; period: string; role: string; text: string };
 type Project = {
   context: string;
@@ -35,6 +35,8 @@ export interface HomeContent {
     photoAlt: string;
     badgeTitle: string;
     badgeSub: string;
+    /** Cifras cortas para la columna derecha del inicio (salen de "highlights"). */
+    stats: { value: string; label: string }[];
   };
   agent: { eyebrow: string; title: string; lead: string; nodes: AgentNode[] };
   highlights: { title: string; items: Highlight[] };
@@ -53,10 +55,15 @@ const es: HomeContent = {
     lead: 'Conecto modelos, datos y sistemas en agentes que razonan y actúan. LangChain, LangGraph, RAG y modelos predictivos para banca, salud y seguros.',
     primaryCta: 'Reservar una sesión privada',
     secondaryCta: 'Ver cómo funciona',
-    hint: 'Mueve el cursor sobre la red',
+    hint: 'Mueve el cursor sobre la foto',
     photoAlt: 'Retrato de Javier Herrera',
     badgeTitle: 'Arquitecto de soluciones de IA',
     badgeSub: 'AI Engineer · Profesor universitario',
+    stats: [
+      { value: '−30%', label: 'de revisión manual con RAG en Davivienda' },
+      { value: '+20%', label: 'de resolución en el primer contacto' },
+      { value: '+5 años', label: 'diseñando arquitecturas de IA' },
+    ],
   },
   agent: {
     eyebrow: 'Cómo funciona',
@@ -83,10 +90,10 @@ const es: HomeContent = {
   services: {
     title: 'Servicios.',
     items: [
-      { tag: '01 · agentes', title: 'Agentes conversacionales', text: 'Consultan tus sistemas, responden y ejecutan tareas.', tone: 'cyan' },
-      { tag: '02 · rag', title: 'Documentos con RAG', text: 'Respuestas citadas sobre contratos, políticas e informes.', tone: 'cyan' },
-      { tag: '03 · automatización', title: 'Automatización con IA', text: 'Procesos que hoy requieren criterio humano.', tone: 'violet' },
-      { tag: '04 · predicción', title: 'Analítica predictiva', text: 'Demanda, riesgo y comportamiento de clientes.', tone: 'violet' },
+      { tag: '01 · agentes', title: 'Agentes conversacionales', text: 'Consultan tus sistemas, responden y ejecutan tareas.', tone: 'accent' },
+      { tag: '02 · rag', title: 'Documentos con RAG', text: 'Respuestas citadas sobre contratos, políticas e informes.', tone: 'accent' },
+      { tag: '03 · automatización', title: 'Automatización con IA', text: 'Procesos que hoy requieren criterio humano.', tone: 'warm' },
+      { tag: '04 · predicción', title: 'Analítica predictiva', text: 'Demanda, riesgo y comportamiento de clientes.', tone: 'warm' },
     ],
     more: 'Ver servicios y metodología',
   },
@@ -196,10 +203,15 @@ const en: HomeContent = {
     lead: 'I connect models, data and systems into agents that reason and act. LangChain, LangGraph, RAG and predictive models for banking, healthcare and insurance.',
     primaryCta: 'Book a private session',
     secondaryCta: 'See how it works',
-    hint: 'Move your cursor over the network',
+    hint: 'Move your cursor over the photo',
     photoAlt: 'Portrait of Javier Herrera',
     badgeTitle: 'AI Solutions Architect',
     badgeSub: 'AI Engineer · University Lecturer',
+    stats: [
+      { value: '−30%', label: 'manual review with RAG at Davivienda' },
+      { value: '+20%', label: 'first-contact resolution' },
+      { value: '+5 yrs', label: 'designing AI architectures' },
+    ],
   },
   agent: {
     eyebrow: 'How it works',
@@ -226,10 +238,10 @@ const en: HomeContent = {
   services: {
     title: 'Services.',
     items: [
-      { tag: '01 · agents', title: 'Conversational agents', text: 'They query your systems, answer and carry out tasks.', tone: 'cyan' },
-      { tag: '02 · rag', title: 'Documents with RAG', text: 'Cited answers over contracts, policies and reports.', tone: 'cyan' },
-      { tag: '03 · automation', title: 'AI automation', text: 'Processes that today need human judgment.', tone: 'violet' },
-      { tag: '04 · prediction', title: 'Predictive analytics', text: 'Demand, risk and customer behavior.', tone: 'violet' },
+      { tag: '01 · agents', title: 'Conversational agents', text: 'They query your systems, answer and carry out tasks.', tone: 'accent' },
+      { tag: '02 · rag', title: 'Documents with RAG', text: 'Cited answers over contracts, policies and reports.', tone: 'accent' },
+      { tag: '03 · automation', title: 'AI automation', text: 'Processes that today need human judgment.', tone: 'warm' },
+      { tag: '04 · prediction', title: 'Predictive analytics', text: 'Demand, risk and customer behavior.', tone: 'warm' },
     ],
     more: 'See services and methodology',
   },
